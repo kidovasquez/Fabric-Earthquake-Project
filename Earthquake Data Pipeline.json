@@ -1,0 +1,111 @@
+{
+    "name": "Earthquake Data Pipeline",
+    "objectId": "59ebd73f-8864-406b-a562-e015430423a1",
+    "properties": {
+        "activities": [
+            {
+                "name": "Bronze NoteBook",
+                "type": "TridentNotebook",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "typeProperties": {
+                    "notebookId": "c8aa1fbb-30fb-47ba-933c-90dad56b21ef",
+                    "workspaceId": "9e13059e-635e-4659-85ae-d5734ac99520",
+                    "parameters": {
+                        "start_date": {
+                            "value": {
+                                "value": "@formatDateTime(adddays(utcNow(),-1),'yyyy-MM-dd')",
+                                "type": "Expression"
+                            },
+                            "type": "string"
+                        },
+                        "end_date": {
+                            "value": {
+                                "value": "@formatDateTime(utcNow(),'yyyy-MM-dd')",
+                                "type": "Expression"
+                            },
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            {
+                "name": "Silver NoteBook",
+                "type": "TridentNotebook",
+                "dependsOn": [
+                    {
+                        "activity": "Bronze NoteBook",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "typeProperties": {
+                    "notebookId": "a1ccefb8-0dfc-41ba-b30a-6208027d0005",
+                    "workspaceId": "9e13059e-635e-4659-85ae-d5734ac99520",
+                    "parameters": {
+                        "start_date": {
+                            "value": {
+                                "value": "@formatDateTime(adddays(utcNow(),-1),'yyyy-MM-dd')",
+                                "type": "Expression"
+                            },
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            {
+                "name": "Gold NoteBook",
+                "type": "TridentNotebook",
+                "dependsOn": [
+                    {
+                        "activity": "Silver NoteBook",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "typeProperties": {
+                    "notebookId": "6c68abea-31d1-4fdf-a130-5539b6141614",
+                    "workspaceId": "9e13059e-635e-4659-85ae-d5734ac99520",
+                    "parameters": {
+                        "start_date": {
+                            "value": {
+                                "value": "@formatDateTime(adddays(utcNow(),-1),'yyyy-MM-dd')",
+                                "type": "Expression"
+                            },
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        ],
+        "variables": {
+            "Test": {
+                "type": "String"
+            }
+        },
+        "lastModifiedByObjectId": "69686618-4612-4a71-a6e8-841ccaa6b0a9",
+        "lastPublishTime": "2026-12-22T07:06:31Z"
+    }
+}
